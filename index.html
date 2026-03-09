@@ -360,7 +360,7 @@
                   <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                   <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
                 </span>
-                <span class="text-sm font-medium text-gray-100 tracking-wide">120+ Reflexiones Curadas</span>
+                <span class="text-sm font-medium text-gray-100 tracking-wide">Reflexiones Duras pero Bonitas</span>
             </div>
             <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-indigo-100 to-white drop-shadow-sm">
                 Espejo del Alma
@@ -435,6 +435,9 @@
                 </button>
                 <button onclick="filterByCategory('crecimiento')" class="category-pill snap-start px-5 py-3 rounded-2xl text-white text-sm font-medium whitespace-nowrap">
                     🌱 Crecimiento
+                </button>
+                <button onclick="filterByCategory('realidad')" class="category-pill snap-start px-5 py-3 rounded-2xl text-white text-sm font-medium whitespace-nowrap">
+                    👁️ Realidad
                 </button>
             </div>
 
@@ -548,9 +551,9 @@
         lucide.createIcons();
         document.getElementById('year').textContent = new Date().getFullYear();
         
-        // ===== DATABASE: 120+ Reflexiones Curadas =====
+        // ===== DATABASE MASIVA: Reflexiones Actualizadas (Crudas y Reales 2026) =====
         const quotesDatabase = [
-            // Vida (20)
+            // Vida Clásicas
             { text: "No te preocupes por el mañana. Cada día trae su propio afán.", author: "Mateo 6:34", category: "vida", tags: ["paz", "presente", "fe"] },
             { text: "La vida no se trata de encontrarte a ti mismo, sino de crearte a ti mismo.", author: "George Bernard Shaw", category: "vida", tags: ["crecimiento", "identidad", "propósito"] },
             { text: "Tus errores son prueba de que lo estás intentando.", author: "Anónimo", category: "vida", tags: ["resiliencia", "aprendizaje", "valentía"] },
@@ -563,124 +566,194 @@
             { text: "La mejor manera de predecir el futuro es crearlo.", author: "Peter Drucker", category: "vida", tags: ["acción", "futuro", "creación"] },
             { text: "No esperes. El momento nunca será el 'adecuado'.", author: "Napoleon Hill", category: "vida", tags: ["acción", "oportunidad", "decisión"] },
             { text: "La vida es corta para vivir con arrepentimientos.", author: "Desconocido", category: "vida", tags: ["arrepentimiento", "valentía", "presente"] },
-            { text: "Cada día es una nueva oportunidad para cambiar tu vida.", author: "Desconocido", category: "vida", tags: ["oportunidad", "cambio", "esperanza"] },
-            { text: "La vida no requiere que seamos los mejores, solo que demos lo mejor de nosotros.", author: "H. Jackson Brown Jr.", category: "vida", tags: ["esfuerzo", "autenticidad", "paz"] },
-            { text: "El secreto de la vida no es hacer lo que a uno le gusta, sino gustar lo que uno hace.", author: "George Bernard Shaw", category: "vida", tags: ["actitud", "gratitud", "propósito"] },
-            { text: "Vive tu vida de tal manera que cuando te levantes por la mañana, el diablo tiemble.", author: "Proverbio", category: "vida", tags: ["valentía", "propósito", "fuerza"] },
-            { text: "La vida es como andar en bicicleta: para mantener el equilibrio, debes seguir avanzando.", author: "Albert Einstein", category: "vida", tags: ["progreso", "equilibrio", "movimiento"] },
-            { text: "No importa lo lento que vayas, siempre y cuando no te detengas.", author: "Confucio", category: "vida", tags: ["perseverancia", "paciencia", "progreso"] },
-            { text: "La vida es un eco. Lo que envías, regresa.", author: "Desconocido", category: "vida", tags: ["karma", "consecuencias", "conciencia"] },
-            { text: "El mayor regalo que puedes darte a ti mismo es vivir tu verdad.", author: "Desconocido", category: "vida", tags: ["autenticidad", "verdad", "libertad"] },
             
-            // Amor (20)
+            // Amor Clásico
             { text: "Amar no es mirarse el uno al otro; es mirar juntos en la misma dirección.", author: "Antoine de Saint-Exupéry", category: "amor", tags: ["pareja", "propósito", "unión"] },
             { text: "El amor no es algo que encuentras. El amor es algo que te encuentra.", author: "Loretta Young", category: "amor", tags: ["destino", "conexión", "espera"] },
             { text: "Donde hay amor, hay vida.", author: "Mahatma Gandhi", category: "amor", tags: ["vida", "esencia", "conexión"] },
             { text: "El amor es la única fuerza capaz de transformar un enemigo en amigo.", author: "Martin Luther King Jr.", category: "amor", tags: ["paz", "transformación", "perdón"] },
             { text: "Amar es dar a alguien el poder de destruirte, pero confiando en que no lo hará.", author: "Desconocido", category: "amor", tags: ["confianza", "vulnerabilidad", "valentía"] },
             { text: "El amor verdadero no tiene final feliz, porque simplemente no tiene final.", author: "Desconocido", category: "amor", tags: ["eternidad", "compromiso", "devoción"] },
-            { text: "El amor no conoce barreras. Salta obstáculos, escala vallas, atraviesa muros con la esperanza de llegar a su destino.", author: "Maya Angelou", category: "amor", tags: ["perseverancia", "esperanza", "superación"] },
-            { text: "El amor es como el viento, no puedes verlo pero puedes sentirlo.", author: "Nicholas Sparks", category: "amor", tags: ["esencia", "sensación", "presencia"] },
-            { text: "Ser profundamente amado por alguien te da fuerza; amar profundamente a alguien te da coraje.", author: "Lao Tzu", category: "amor", tags: ["fortaleza", "valentía", "reciprocidad"] },
-            { text: "El amor no consiste en mirarse el uno al otro, sino en mirar juntos en la misma dirección.", author: "Antoine de Saint-Exupéry", category: "amor", tags: ["propósito compartido", "visión", "unión"] },
-            { text: "El amor es la respuesta, y da igual cuál sea la pregunta.", author: "John Lennon", category: "amor", tags: ["solución", "esencia", "universalidad"] },
-            { text: "Amar es reconocer en el otro un reflejo de ti mismo.", author: "Desconocido", category: "amor", tags: ["conexión", "espejo", "conciencia"] },
-            { text: "El amor no se trata de encontrar a alguien con quien vivir, sino de encontrar a alguien sin quien no puedas vivir.", author: "Rafael Ortiz", category: "amor", tags: ["esencialidad", "conexión", "destino"] },
-            { text: "El amor verdadero es como un fantasma: todo el mundo habla de él, pero pocos lo han visto.", author: "Nicolás Maquiavelo", category: "amor", tags: ["rareza", "autenticidad", "búsqueda"] },
-            { text: "El amor es la única cosa que crece cuando se reparte.", author: "Desconocido", category: "amor", tags: ["generosidad", "abundancia", "compartir"] },
-            { text: "Amar no es posesión, es apreciación.", author: "Desconocido", category: "amor", tags: ["libertad", "respeto", "gratitud"] },
-            { text: "El amor no es ciego; simplemente ve lo que otros no ven.", author: "Desconocido", category: "amor", tags: ["perspectiva", "profundidad", "visión"] },
-            { text: "El amor es un acto de fe, y quien tenga poca fe también tendrá poco amor.", author: "Erich Fromm", category: "amor", tags: ["fe", "confianza", "compromiso"] },
-            { text: "El amor no necesita ser perfecto; solo necesita ser verdadero.", author: "Desconocido", category: "amor", tags: ["autenticidad", "verdad", "aceptación"] },
-            { text: "Amar es ver un milagro invisible.", author: "François Mauriac", category: "amor", tags: ["milagro", "asombro", "gratitud"] },
             
-            // Ansiedad (20)
+            // Ansiedad Clásica
             { text: "La paz viene de adentro. No la busques afuera.", author: "Buda", category: "ansiedad", tags: ["paz interior", "mindfulness", "calma"] },
             { text: "Está bien no estar bien todo el tiempo. Las emociones son como el clima, cambian.", author: "Desconocido", category: "ansiedad", tags: ["aceptación", "emociones", "paciencia"] },
             { text: "Respira. Esto también pasará.", author: "Desconocido", category: "ansiedad", tags: ["respiración", "temporalidad", "esperanza"] },
             { text: "No puedes detener las olas, pero puedes aprender a surfear.", author: "Jon Kabat-Zinn", category: "ansiedad", tags: ["adaptación", "resiliencia", "mindfulness"] },
             { text: "La ansiedad no vacía el mañana de sus problemas, vacía el hoy de su fuerza.", author: "Corrie ten Boom", category: "ansiedad", tags: ["presente", "fuerza", "enfoque"] },
-            { text: "Tu mente es un jardín. Tus pensamientos son las semillas. Puedes cultivar flores o maleza.", author: "Desconocido", category: "ansiedad", tags: ["pensamientos", "cultivo mental", "elección"] },
-            { text: "No creas todo lo que piensas.", author: "Desconocido", category: "ansiedad", tags: ["pensamientos", "conciencia", "libertad"] },
-            { text: "La calma no es la ausencia de caos, sino la capacidad de encontrar paz en medio de él.", author: "Desconocido", category: "ansiedad", tags: ["paz", "caos", "equilibrio"] },
-            { text: "Hoy es un buen día para tener un gran día.", author: "Desconocido", category: "ansiedad", tags: ["actitud", "presente", "esperanza"] },
-            { text: "No eres tus pensamientos. Eres el observador de tus pensamientos.", author: "Eckhart Tolle", category: "ansiedad", tags: ["conciencia", "observación", "libertad"] },
-            { text: "La ansiedad es una delgada capa de miedo sobre una gruesa capa de valentía.", author: "Desconocido", category: "ansiedad", tags: ["valentía", "miedo", "perspectiva"] },
-            { text: "Un paso a la vez. Un día a la vez. Un momento a la vez.", author: "Desconocido", category: "ansiedad", tags: ["paciencia", "progreso", "presente"] },
-            { text: "La tormenta no dura para siempre.", author: "Proverbio japonés", category: "ansiedad", tags: ["temporalidad", "esperanza", "resiliencia"] },
-            { text: "Tu valor no disminuye por la incapacidad de alguien para verlo.", author: "Desconocido", category: "ansiedad", tags: ["autoestima", "valor", "perspectiva"] },
-            { text: "La comparación es el ladrón de la alegría.", author: "Theodore Roosevelt", category: "ansiedad", tags: ["comparación", "alegría", "enfoque"] },
-            { text: "No necesitas controlar cada pensamiento. Solo necesitas dejar de creer en todos ellos.", author: "Desconocido", category: "ansiedad", tags: ["pensamientos", "creencias", "libertad"] },
-            { text: "La paz es el resultado de reentrenar tu mente para percibir la vida como es, en lugar de como crees que debería ser.", author: "Wayne Dyer", category: "ansiedad", tags: ["aceptación", "percepción", "paz"] },
-            { text: "A veces, el paso más valiente es simplemente levantarse e intentarlo de nuevo.", author: "Anónimo", category: "ansiedad", tags: ["valentía", "resiliencia", "acción"] },
-            { text: "La ansiedad termina donde comienza la confianza.", author: "Desconocido", category: "ansiedad", tags: ["confianza", "fe", "calma"] },
-            { text: "No eres una carga. Eres un ser humano experimentando la vida.", author: "Desconocido", category: "ansiedad", tags: ["autoaceptación", "humanidad", "compasión"] },
             
-            // Éxito (20)
+            // Éxito Clásico
             { text: "El éxito es ir de fracaso en fracaso sin perder el entusiasmo.", author: "Winston Churchill", category: "exito", tags: ["resiliencia", "entusiasmo", "perseverancia"] },
             { text: "Lo que haces hoy puede mejorar todos tus mañanas.", author: "Ralph Marston", category: "exito", tags: ["acción", "futuro", "progreso"] },
-            { text: "No cuentes los días, haz que los días cuenten.", author: "Muhammad Ali", category: "exito", tags: ["propósito", "acción", "tiempo"] },
             { text: "El único lugar donde el éxito viene antes que el trabajo es en el diccionario.", author: "Vidal Sassoon", category: "exito", tags: ["trabajo", "esfuerzo", "acción"] },
             { text: "El éxito no es la clave de la felicidad. La felicidad es la clave del éxito.", author: "Albert Schweitzer", category: "exito", tags: ["felicidad", "propósito", "actitud"] },
-            { text: "No esperes. El momento nunca será el 'adecuado'.", author: "Napoleon Hill", category: "exito", tags: ["acción", "oportunidad", "decisión"] },
-            { text: "La disciplina es el puente entre metas y logros.", author: "Jim Rohn", category: "exito", tags: ["disciplina", "metas", "acción"] },
-            { text: "El éxito es la suma de pequeños esfuerzos repetidos día tras día.", author: "Robert Collier", category: "exito", tags: ["constancia", "progreso", "hábitos"] },
-            { text: "No te detengas cuando estés cansado. Detente cuando hayas terminado.", author: "Desconocido", category: "exito", tags: ["perseverancia", "determinación", "finalización"] },
-            { text: "La calidad de tu vida está determinada por la calidad de las preguntas que te haces.", author: "Tony Robbins", category: "exito", tags: ["preguntas", "mentalidad", "crecimiento"] },
-            { text: "El éxito no se mide por el dinero, el poder o el rango social. El éxito se mide por tu paz interior.", author: "Desconocido", category: "exito", tags: ["paz", "valores", "definición"] },
-            { text: "Si quieres algo que nunca has tenido, debes estar dispuesto a hacer algo que nunca has hecho.", author: "Thomas Jefferson", category: "exito", tags: ["cambio", "valentía", "acción"] },
-            { text: "La victoria pertenece al más perseverante.", author: "Napoleón Bonaparte", category: "exito", tags: ["perseverancia", "determinación", "victoria"] },
-            { text: "No importa lo lento que vayas, siempre y cuando no te detengas.", author: "Confucio", category: "exito", tags: ["progreso", "paciencia", "constancia"] },
-            { text: "El éxito es amar quién eres, lo que haces y cómo lo haces.", author: "Maya Angelou", category: "exito", tags: ["autenticidad", "pasión", "propósito"] },
-            { text: "La mejor venganza es un éxito masivo.", author: "Frank Sinatra", category: "exito", tags: ["motivación", "enfoque", "logro"] },
-            { text: "No busques ser una persona de éxito, sino una persona de valor.", author: "Albert Einstein", category: "exito", tags: ["valores", "propósito", "legado"] },
-            { text: "El éxito es la capacidad de ir de un fracaso a otro sin perder el entusiasmo.", author: "Winston Churchill", category: "exito", tags: ["resiliencia", "actitud", "persistencia"] },
-            { text: "Tu tiempo es limitado, no lo malgastes viviendo la vida de alguien más.", author: "Steve Jobs", category: "exito", tags: ["autenticidad", "tiempo", "propósito"] },
-            { text: "El éxito no es definitivo, el fracaso no es fatal: lo que cuenta es el valor para continuar.", author: "Winston Churchill", category: "exito", tags: ["valentía", "persistencia", "actitud"] },
             
-            // Soledad (20)
+            // Soledad Clásica
             { text: "No eres una gota en el océano. Eres todo el océano en una gota.", author: "Rumi", category: "soledad", tags: ["conexión", "universo", "esencia"] },
             { text: "La soledad es la escuela de la vida.", author: "Jean Paul", category: "soledad", tags: ["crecimiento", "aprendizaje", "reflexión"] },
             { text: "En la soledad, la mente encuentra su verdadera voz.", author: "Desconocido", category: "soledad", tags: ["introspección", "voz interior", "claridad"] },
-            { text: "La soledad no es estar solo, es no tener a nadie con quien compartir lo que sientes.", author: "Desconocido", category: "soledad", tags: ["conexión", "emociones", "comprensión"] },
             { text: "Aprende a disfrutar de tu propia compañía. Es el primer paso para ser feliz.", author: "Desconocido", category: "soledad", tags: ["autoconocimiento", "felicidad", "paz"] },
-            { text: "La soledad es el lugar donde descubres quién eres cuando nadie te está mirando.", author: "Desconocido", category: "soledad", tags: ["autenticidad", "descubrimiento", "verdad"] },
-            { text: "No temas a la soledad. Teme a la compañía que no te suma.", author: "Desconocido", category: "soledad", tags: ["calidad", "relaciones", "valores"] },
-            { text: "La soledad es el precio de la excelencia.", author: "Desconocido", category: "soledad", tags: ["excelencia", "enfoque", "sacrificio"] },
-            { text: "En el silencio de la soledad, el alma encuentra su canción.", author: "Desconocido", category: "soledad", tags: ["alma", "creatividad", "paz"] },
-            { text: "La soledad es un jardín donde crecen las ideas más profundas.", author: "Desconocido", category: "soledad", tags: ["creatividad", "profundidad", "reflexión"] },
-            { text: "No estás solo. Estás en compañía de ti mismo, y eso es un privilegio.", author: "Desconocido", category: "soledad", tags: ["autoestima", "compañía", "gratitud"] },
-            { text: "La soledad es el espejo donde te ves tal como eres.", author: "Desconocido", category: "soledad", tags: ["autoconocimiento", "verdad", "reflexión"] },
-            { text: "A veces, la persona que más necesitas es la que menos esperas.", author: "Desconocido", category: "soledad", tags: ["esperanza", "conexión", "sorpresa"] },
-            { text: "La soledad no es un castigo, es una oportunidad para reconectar contigo.", author: "Desconocido", category: "soledad", tags: ["oportunidad", "reconexión", "crecimiento"] },
-            { text: "En la soledad, descubres que nunca has estado realmente solo.", author: "Desconocido", category: "soledad", tags: ["conexión universal", "espiritualidad", "paz"] },
-            { text: "La soledad es el espacio donde nacen los sueños más grandes.", author: "Desconocido", category: "soledad", tags: ["sueños", "creatividad", "visión"] },
-            { text: "No huyas de la soledad. Úsala como un lienzo para pintar tu vida.", author: "Desconocido", category: "soledad", tags: ["creatividad", "acción", "propósito"] },
-            { text: "La soledad es la antesala de la sabiduría.", author: "Desconocido", category: "soledad", tags: ["sabiduría", "reflexión", "crecimiento"] },
-            { text: "Estar solo no es lo mismo que sentirse solo. Aprende la diferencia.", author: "Desconocido", category: "soledad", tags: ["perspectiva", "autoconocimiento", "paz"] },
-            { text: "La soledad es el lugar donde el corazón escucha lo que la mente no puede oír.", author: "Desconocido", category: "soledad", tags: ["intuición", "corazón", "sabiduría"] },
             
-            // Crecimiento (20)
+            // Crecimiento Clásico
             { text: "El crecimiento comienza donde termina la zona de confort.", author: "Neale Donald Walsch", category: "crecimiento", tags: ["comodidad", "desafío", "expansión"] },
             { text: "No eres lo que logras, eres lo que superas.", author: "Desconocido", category: "crecimiento", tags: ["resiliencia", "superación", "identidad"] },
-            { text: "Cada día es una nueva oportunidad para crecer un poco más.", author: "Desconocido", category: "crecimiento", tags: ["progreso", "oportunidad", "constancia"] },
-            { text: "El dolor que sientes hoy es la fuerza que sentirás mañana.", author: "Desconocido", category: "crecimiento", tags: ["dolor", "fortaleza", "transformación"] },
-            { text: "No compares tu capítulo 1 con el capítulo 20 de otra persona.", author: "Desconocido", category: "crecimiento", tags: ["comparación", "proceso", "paciencia"] },
             { text: "Crecer duele. Cambiar duele. Pero nada duele tanto como quedarse atrapado donde no perteneces.", author: "Mandy Hale", category: "crecimiento", tags: ["cambio", "dolor", "libertad"] },
-            { text: "La vida no se trata de esperar a que pase la tormenta, sino de aprender a bailar bajo la lluvia.", author: "Vivian Greene", category: "crecimiento", tags: ["adaptación", "alegría", "resiliencia"] },
-            { text: "Tu versión de hoy es el resultado de las decisiones que tomaste ayer. Tu versión de mañana depende de las decisiones que tomes hoy.", author: "Desconocido", category: "crecimiento", tags: ["decisiones", "responsabilidad", "futuro"] },
-            { text: "No te detengas cuando estés cansado. Detente cuando hayas terminado.", author: "Desconocido", category: "crecimiento", tags: ["perseverancia", "determinación", "finalización"] },
-            { text: "El mayor descubrimiento de mi generación es que los seres humanos pueden alterar sus vidas alterando sus actitudes.", author: "William James", category: "crecimiento", tags: ["actitud", "mentalidad", "transformación"] },
-            { text: "No eres una versión beta de alguien más. Eres la versión 1.0 de ti mismo.", author: "Desconocido", category: "crecimiento", tags: ["autenticidad", "unicidad", "valor"] },
-            { text: "La persona que eres hoy es el resultado de las elecciones que hiciste ayer. La persona que serás mañana depende de las elecciones que hagas hoy.", author: "Desconocido", category: "crecimiento", tags: ["elecciones", "responsabilidad", "futuro"] },
-            { text: "Crecer no es cambiar quién eres, es convertirte en quien siempre has sido.", author: "Desconocido", category: "crecimiento", tags: ["esencia", "autenticidad", "descubrimiento"] },
-            { text: "El fracaso es simplemente la oportunidad de comenzar de nuevo, esta vez de forma más inteligente.", author: "Henry Ford", category: "crecimiento", tags: ["fracaso", "aprendizaje", "inteligencia"] },
-            { text: "No busques ser mejor que los demás. Busca ser mejor de lo que eras ayer.", author: "Desconocido", category: "crecimiento", tags: ["progreso", "comparación", "mejora"] },
-            { text: "La vida es 10% lo que te ocurre y 90% cómo reaccionas a ello.", author: "Charles R. Swindoll", category: "crecimiento", tags: ["actitud", "respuesta", "control"] },
-            { text: "El crecimiento personal no es un destino, es un viaje.", author: "Desconocido", category: "crecimiento", tags: ["viaje", "proceso", "paciencia"] },
-            { text: "No puedes cambiar el viento, pero puedes ajustar las velas.", author: "Jimmy Dean", category: "crecimiento", tags: ["adaptación", "control", "sabiduría"] },
-            { text: "La mejor inversión que puedes hacer es en ti mismo.", author: "Warren Buffett", category: "crecimiento", tags: ["inversión", "autoconocimiento", "valor"] },
-            { text: "Cada desafío es una oportunidad disfrazada para crecer más fuerte.", author: "Desconocido", category: "crecimiento", tags: ["desafío", "oportunidad", "fortaleza"] }
+
+            // ==============================================================================
+            // === EXPANSIÓN MASIVA 2026: Verdades Dolorosas, Crudas y Reales ===
+            // ==============================================================================
+
+            // Categoría: Realidad (Duras verdades de la vida y relaciones)
+            { text: "Las disculpas sin cambios de comportamiento son solo manipulación.", author: "Desconocido", category: "realidad", tags: ["verdad", "relaciones", "manipulación"] },
+            { text: "Nadie está demasiado ocupado. Simplemente no eres su prioridad.", author: "Desconocido", category: "realidad", tags: ["prioridades", "tiempo", "crudo"] },
+            { text: "A veces el final de tu mundo es solo el principio de la vida real.", author: "Desconocido", category: "realidad", tags: ["finales", "comienzos", "dolor"] },
+            { text: "No puedes sanar en el mismo entorno que te enfermó.", author: "Desconocido", category: "realidad", tags: ["sanación", "entorno", "límites"] },
+            { text: "Madurar es aceptar que a veces eres el villano en la historia de alguien más.", author: "Desconocido", category: "realidad", tags: ["madurez", "perspectiva", "verdad"] },
+            { text: "La persona que más te rompió el corazón no será quien te ayude a sanarlo.", author: "Desconocido", category: "realidad", tags: ["sanación", "corazón", "independencia"] },
+            { text: "Las acciones siempre revelarán la verdad que las palabras intentan ocultar.", author: "Desconocido", category: "realidad", tags: ["acciones", "verdad", "engaño"] },
+            { text: "No eres indispensable para nadie, la vida sigue con o sin ti.", author: "Desconocido", category: "realidad", tags: ["humildad", "ego", "existencia"] },
+            { text: "A veces la respuesta que buscas es el silencio que te dan.", author: "Desconocido", category: "realidad", tags: ["silencio", "respuestas", "cierre"] },
+            { text: "No puedes salvar a alguien que no quiere ser salvado.", author: "Desconocido", category: "realidad", tags: ["ayuda", "límites", "dolor"] },
+            { text: "La persona más peligrosa es la que miente bien y no siente culpa.", author: "Desconocido", category: "realidad", tags: ["peligro", "mentira", "toxicidad"] },
+            { text: "La gente no cambia, solo aprende a ocultar mejor quiénes son en realidad.", author: "Desconocido", category: "realidad", tags: ["cambio", "naturaleza humana", "verdad"] },
+            { text: "Llorar por alguien que no le importas es el peor gasto de energía.", author: "Desconocido", category: "realidad", tags: ["lágrimas", "desamor", "valor"] },
+            { text: "El interés se nota, pero el desinterés se nota aún más.", author: "Desconocido", category: "realidad", tags: ["interés", "acciones", "verdad"] },
+            { text: "La gente perdona más rápido un error que el éxito ajeno.", author: "Desconocido", category: "realidad", tags: ["envidia", "éxito", "sociedad"] },
+            { text: "Un mensaje ignorado también es un mensaje.", author: "Desconocido", category: "realidad", tags: ["comunicación", "desinterés", "crudo"] },
+            { text: "El karma tarda, pero la intuición te avisa desde el día uno.", author: "Desconocido", category: "realidad", tags: ["intuición", "karma", "advertencia"] },
+            { text: "El mayor error es creer que el amor lo puede todo; el respeto y la estabilidad financiera también cuentan.", author: "Desconocido", category: "realidad", tags: ["madurez", "amor", "estabilidad"] },
+            { text: "El perdón no te obliga a darles otra silla en tu mesa.", author: "Desconocido", category: "realidad", tags: ["perdón", "límites", "paz"] },
+            { text: "La lealtad no se exige, se demuestra, y la mayoría falla en la prueba.", author: "Desconocido", category: "realidad", tags: ["lealtad", "prueba", "verdad"] },
+            { text: "Todos quieren la verdad hasta que la verdad los incomoda.", author: "Desconocido", category: "realidad", tags: ["verdad", "incomodidad", "hipocresía"] },
+            { text: "Si tienes que pedirles que se queden, ya se han ido.", author: "Desconocido", category: "realidad", tags: ["despedida", "dignidad", "crudo"] },
+            { text: "Aceptar que te equivocaste de persona duele menos que perder años intentando cambiarla.", author: "Desconocido", category: "realidad", tags: ["aceptación", "tiempo", "dolor"] },
+            { text: "Nadie es tu amigo si tienes que fingir ser otra persona para agradarles.", author: "Desconocido", category: "realidad", tags: ["amistad", "falsedad", "autenticidad"] },
+            { text: "Te respetarán exactamente en la medida en que te respetes a ti mismo.", author: "Desconocido", category: "realidad", tags: ["respeto", "autoestima", "espejo"] },
+            { text: "Las expectativas altas son resentimientos en construcción.", author: "Anne Lamott", category: "realidad", tags: ["expectativas", "resentimiento", "psicología"] },
+            { text: "La traición nunca viene de un enemigo.", author: "Desconocido", category: "realidad", tags: ["traición", "confianza", "dolor"] },
+            { text: "El problema de poner a alguien en un pedestal es que inevitablemente tendrá que mirar hacia abajo para verte.", author: "Desconocido", category: "realidad", tags: ["pedestal", "relaciones", "igualdad"] },
+            { text: "Si te hace dudar de tu cordura, aléjate. La paz mental no se negocia.", author: "Desconocido", category: "realidad", tags: ["gaslighting", "paz mental", "límites"] },
+            { text: "No te odian, odian que no pueden controlarte.", author: "Desconocido", category: "realidad", tags: ["control", "odio", "libertad"] },
+            { text: "La distancia no separa a las personas, el silencio sí.", author: "Desconocido", category: "realidad", tags: ["distancia", "silencio", "comunicación"] },
+            { text: "Quien te quiere en su vida hace espacio para ti, no excusas.", author: "Desconocido", category: "realidad", tags: ["espacio", "excusas", "prioridad"] },
+            { text: "El amor incondicional no significa tolerancia incondicional al maltrato.", author: "Desconocido", category: "realidad", tags: ["amor", "maltrato", "límites"] },
+            { text: "El peor sentimiento no es estar solo, es ser olvidado por alguien que no puedes olvidar.", author: "Desconocido", category: "realidad", tags: ["olvido", "memoria", "dolor"] },
+            { text: "Es triste cómo pasas de serlo todo a ser un extraño que conoce todos tus secretos.", author: "Desconocido", category: "realidad", tags: ["extraños", "secretos", "finales"] },
+            { text: "A veces la toxicidad viene disfrazada de un 'te necesito'.", author: "Desconocido", category: "realidad", tags: ["toxicidad", "dependencia", "engaño"] },
+            { text: "El dinero revela a las personas, no las cambia.", author: "Desconocido", category: "realidad", tags: ["dinero", "revelación", "verdad"] },
+            { text: "El hecho de que los perdones no significa que confíes de nuevo. El perdón es gratis, la confianza se gana.", author: "Desconocido", category: "realidad", tags: ["perdón", "confianza", "límites"] },
+            { text: "La madurez es aprender a irte sin hacer un escándalo.", author: "Desconocido", category: "realidad", tags: ["madurez", "silencio", "paz"] },
+            { text: "A veces, perder a la persona correcta para tu trauma es la única forma de encontrar a la persona correcta para tu sanación.", author: "Desconocido", category: "realidad", tags: ["trauma", "sanación", "pareja"] },
+            { text: "No eres difícil de amar, estás siendo amado por alguien que no sabe cómo hacerlo.", author: "Desconocido", category: "realidad", tags: ["amor propio", "incompatibilidad", "valor"] },
+            { text: "El arrepentimiento de alguien no borra el daño que te hizo.", author: "Desconocido", category: "realidad", tags: ["arrepentimiento", "daño", "realidad"] },
+            { text: "Si te cuesta tu paz, entonces es demasiado caro.", author: "Desconocido", category: "realidad", tags: ["paz", "precio", "valor"] },
+            { text: "Un corazón roto es un corazón educado.", author: "Desconocido", category: "realidad", tags: ["educación", "dolor", "aprendizaje"] },
+            { text: "A veces tienes que jugar el papel del malo para protegerte.", author: "Desconocido", category: "realidad", tags: ["protección", "papel", "supervivencia"] },
+            { text: "No hay peor ciego que el que ya vio la bandera roja y decidió pintarla de verde.", author: "Desconocido", category: "realidad", tags: ["banderas rojas", "autoengaño", "toxicidad"] },
+            { text: "Enfrentar la verdad duele un rato, pero vivir una mentira te destruye toda la vida.", author: "Desconocido", category: "realidad", tags: ["mentira", "verdad", "tiempo"] },
+            { text: "Casi nunca nos duele la persona, nos duele el castillo de ilusiones que habíamos construido sobre ella.", author: "Desconocido", category: "realidad", tags: ["ilusión", "decepción", "mente"] },
+
+            // Categoría: Amor (Desamor, amores crudos, soltar)
+            { text: "Te enamoraste de su potencial, no de su realidad.", author: "Desconocido", category: "amor", tags: ["decepción", "expectativas", "crudo"] },
+            { text: "A veces, el mayor acto de amor es alejarte de quien te destruye.", author: "Desconocido", category: "amor", tags: ["límites", "amor propio", "despedida"] },
+            { text: "Extrañas a la persona que eran, no a la que son ahora.", author: "Desconocido", category: "amor", tags: ["nostalgia", "cambio", "realidad"] },
+            { text: "El amor no es suficiente si no hay respeto y lealtad.", author: "Desconocido", category: "amor", tags: ["respeto", "lealtad", "crudo"] },
+            { text: "Duele darse cuenta de que eras una opción para quien tú tenías como prioridad.", author: "Desconocido", category: "amor", tags: ["prioridad", "decepción", "crudo"] },
+            { text: "Te rompen el corazón para que aprendas a usar el cerebro.", author: "Desconocido", category: "amor", tags: ["razón", "corazón", "aprendizaje"] },
+            { text: "Amar a alguien que no está listo para amar es como regar una flor muerta.", author: "Desconocido", category: "amor", tags: ["esfuerzo en vano", "tristeza", "realidad"] },
+            { text: "El 'casi algo' duele más porque lloras por lo que nunca existió.", author: "Desconocido", category: "amor", tags: ["casi algo", "ilusión", "dolor"] },
+            { text: "No puedes construir un futuro con alguien que todavía vive en el pasado.", author: "Desconocido", category: "amor", tags: ["pasado", "futuro", "incompatibilidad"] },
+            { text: "El verdadero desamor no hace ruido, simplemente te apaga poco a poco.", author: "Desconocido", category: "amor", tags: ["desamor", "silencio", "apagarse"] },
+            { text: "Qué triste es tener que olvidar a quien alguna vez te hizo olvidar todo lo malo.", author: "Desconocido", category: "amor", tags: ["olvido", "memoria", "tristeza"] },
+            { text: "A veces el amor de tu vida llega después del error de tu vida.", author: "Desconocido", category: "amor", tags: ["esperanza", "error", "destino"] },
+            { text: "No se sufre por amor, se sufre por el apego a la ilusión de lo que pudo ser.", author: "Desconocido", category: "amor", tags: ["apego", "ilusión", "sufrimiento"] },
+            { text: "Amar también es saber cuándo no estorbar.", author: "Desconocido", category: "amor", tags: ["soltar", "respeto", "despedida"] },
+            { text: "Un día dejarás de buscar en otras personas lo que te negaron en tu primer amor.", author: "Desconocido", category: "amor", tags: ["sanación", "búsqueda", "primer amor"] },
+            { text: "Cuando alguien te muestra quién es, créelo la primera vez.", author: "Maya Angelou", category: "amor", tags: ["advertencia", "verdad", "intuición"] },
+            { text: "Rogar por amor es la forma más rápida de perder el respeto de la otra persona, y el tuyo propio.", author: "Desconocido", category: "amor", tags: ["rogar", "dignidad", "respeto"] },
+            { text: "Duele ver cómo te tratan igual que al resto, cuando tú los tratabas como a nadie más.", author: "Desconocido", category: "amor", tags: ["trato", "especial", "decepción"] },
+            { text: "Hay amores que duran para siempre, aunque las personas no estén juntas.", author: "Desconocido", category: "amor", tags: ["eternidad", "separación", "sentimiento"] },
+            { text: "No puedes ser el psiquiatra de la persona que amas. Te destruirás en el intento.", author: "Desconocido", category: "amor", tags: ["salvador", "destrucción", "límites"] },
+            { text: "A veces te enamoras de la costumbre, no de la persona.", author: "Desconocido", category: "amor", tags: ["costumbre", "rutina", "confusión"] },
+
+            // Categoría: Soledad (Vacío, aislamiento moderno, encontrarse)
+            { text: "Estar rodeado de gente y sentirte solo es la verdadera definición de soledad.", author: "Desconocido", category: "soledad", tags: ["vacío", "compañía", "profundo"] },
+            { text: "El vacío que sientes no se llena con personas, se llena con amor propio y propósito.", author: "Desconocido", category: "soledad", tags: ["vacío", "propósito", "autodescubrimiento"] },
+            { text: "El luto no solo es por los que mueren, sino por los que siguen vivos pero ya no están en tu vida.", author: "Desconocido", category: "soledad", tags: ["luto", "ausencia", "crudo"] },
+            { text: "Tu soledad es tu paz cuando aprendes a filtrar quién entra a tu vida.", author: "Desconocido", category: "soledad", tags: ["filtro", "paz", "soledad elegida"] },
+            { text: "Nadie sabe las batallas que libras en tu habitación a las 3 de la mañana.", author: "Desconocido", category: "soledad", tags: ["madrugada", "batallas", "silencio"] },
+            { text: "Te acostumbras tanto a estar solo, que cuando alguien muestra interés, desconfías.", author: "Desconocido", category: "soledad", tags: ["desconfianza", "costumbre", "muro"] },
+            { text: "A veces la persona más solitaria es la que hace reír a todos los demás.", author: "Robin Williams", category: "soledad", tags: ["comedia", "tristeza oculta", "fachada"] },
+            { text: "La soledad asusta a quien no sabe quién es.", author: "Desconocido", category: "soledad", tags: ["identidad", "miedo", "autoconocimiento"] },
+            { text: "En el mundo hiperconectado, nunca habíamos estado tan desconectados de nosotros mismos.", author: "Desconocido", category: "soledad", tags: ["redes", "tecnología", "vacío"] },
+            { text: "A veces solo quieres desaparecer para ver si alguien te busca.", author: "Desconocido", category: "soledad", tags: ["búsqueda", "importancia", "prueba"] },
+            { text: "No es que me guste estar solo, es que me cansé de decepcionarme.", author: "Desconocido", category: "soledad", tags: ["decepción", "cansancio", "refugio"] },
+            { text: "La soledad te enseña que todo lo que buscabas afuera, estaba adentro.", author: "Desconocido", category: "soledad", tags: ["interior", "búsqueda", "revelación"] },
+            { text: "Hay un nivel de soledad que te hace invencible. Ya no dependes emocionalmente de nadie.", author: "Desconocido", category: "soledad", tags: ["invencible", "independencia", "fuerza"] },
+            { text: "La soledad no duele, duele la ausencia de alguien específico.", author: "Desconocido", category: "soledad", tags: ["ausencia", "dolor", "específico"] },
+            { text: "Aprende a sentarte en tu propia oscuridad sin intentar encender la luz con personas temporales.", author: "Desconocido", category: "soledad", tags: ["oscuridad", "personas", "escape"] },
+
+            // Categoría: Ansiedad (Mente, sobrepensar, agotamiento emocional)
+            { text: "Tu mente te mentirá para mantenerte a salvo en tu zona de confort.", author: "Desconocido", category: "ansiedad", tags: ["mente", "confort", "autoengaño"] },
+            { text: "El agotamiento que sientes no es físico, es el peso de cargar situaciones que ya no te corresponden.", author: "Desconocido", category: "ansiedad", tags: ["cansancio", "cargas", "soltar"] },
+            { text: "Tus miedos se alimentan de tu indecisión.", author: "Desconocido", category: "ansiedad", tags: ["miedo", "acción", "duda"] },
+            { text: "Sobrepensar es el arte de crear problemas que no existen.", author: "Desconocido", category: "ansiedad", tags: ["sobrepensar", "imaginación", "problemas"] },
+            { text: "La ansiedad es revivir el dolor del pasado temiendo que se repita en el futuro.", author: "Desconocido", category: "ansiedad", tags: ["pasado", "futuro", "dolor"] },
+            { text: "A veces, tu peor enemigo vive en tu propia cabeza.", author: "Desconocido", category: "ansiedad", tags: ["enemigo", "cabeza", "autosabotaje"] },
+            { text: "El estrés es la diferencia entre cómo es la vida y cómo crees que debería ser.", author: "Desconocido", category: "ansiedad", tags: ["estrés", "expectativa", "realidad"] },
+            { text: "Te agotas intentando arreglar cosas que tú no rompiste.", author: "Desconocido", category: "ansiedad", tags: ["agotamiento", "responsabilidad", "culpa"] },
+            { text: "La ansiedad te roba el hoy tratando de controlar el mañana.", author: "Desconocido", category: "ansiedad", tags: ["control", "robo", "tiempo"] },
+            { text: "Querer tener todo bajo control es la mayor ilusión de una mente ansiosa.", author: "Desconocido", category: "ansiedad", tags: ["ilusión", "control", "mente"] },
+            { text: "No estás deprimido porque el mundo sea horrible, estás deprimido porque intentas encajar en él.", author: "Desconocido", category: "ansiedad", tags: ["encajar", "sociedad", "autenticidad"] },
+            { text: "El pánico llega cuando la mente viaja más rápido que la realidad.", author: "Desconocido", category: "ansiedad", tags: ["pánico", "velocidad", "realidad"] },
+            { text: "Tener ansiedad de alto funcionamiento significa que estás muriendo por dentro, pero a tiempo para tu reunión.", author: "Desconocido", category: "ansiedad", tags: ["funcionamiento", "apariencias", "trabajo"] },
+            { text: "El insomnio es solo tu mente castigándote por lo que no hiciste durante el día.", author: "Desconocido", category: "ansiedad", tags: ["insomnio", "castigo", "noches"] },
+
+            // Categoría: Crecimiento (Sanación dura, desarrollo crudo, establecer límites)
+            { text: "La paz mental cuesta cara: a veces cuesta relaciones enteras.", author: "Desconocido", category: "crecimiento", tags: ["paz", "sacrificio", "límites"] },
+            { text: "Perderás a muchas personas cuando empieces a poner límites.", author: "Desconocido", category: "crecimiento", tags: ["límites", "pérdida", "amor propio"] },
+            { text: "Lo que permites es lo que continuará.", author: "Desconocido", category: "crecimiento", tags: ["permisos", "límites", "patrones"] },
+            { text: "Perdonar no significa que tengan que seguir en tu vida.", author: "Desconocido", category: "crecimiento", tags: ["perdón", "distancia", "paz"] },
+            { text: "Sanar no es volverse de hierro, es saber cuándo usar la armadura.", author: "Desconocido", category: "crecimiento", tags: ["sanación", "armadura", "vulnerabilidad"] },
+            { text: "Madurar es dejar de buscar explicaciones donde solo hubo excusas.", author: "Desconocido", category: "crecimiento", tags: ["excusas", "explicaciones", "madurez"] },
+            { text: "No perdiste a nadie, te perdieron a ti. Entiende tu valor.", author: "Desconocido", category: "crecimiento", tags: ["valor", "pérdida", "autoestima"] },
+            { text: "A veces el acto más grande de amor propio es decepcionar a los demás.", author: "Desconocido", category: "crecimiento", tags: ["amor propio", "expectativas", "límites"] },
+            { text: "La versión de ti que la gente creó en su mente no es tu responsabilidad.", author: "Desconocido", category: "crecimiento", tags: ["responsabilidad", "percepción", "libertad"] },
+            { text: "Para encontrarte, primero tienes que perderte.", author: "Desconocido", category: "crecimiento", tags: ["pérdida", "encuentro", "proceso"] },
+            { text: "Crecer significa darte cuenta de que muchos de tus amigos no eran amigos, solo compañeros de trauma.", author: "Desconocido", category: "crecimiento", tags: ["amistad", "trauma", "revelación"] },
+            { text: "A veces tienes que convertirte en la persona que necesitabas cuando estabas sufriendo.", author: "Desconocido", category: "crecimiento", tags: ["convertirse", "necesidad", "fuerza"] },
+            { text: "El primer paso para sanar es admitir que algo te dolió, incluso si fuiste tú quien lo permitió.", author: "Desconocido", category: "crecimiento", tags: ["admisión", "culpa", "sanación"] },
+            { text: "Cortar lazos con personas tóxicas no es odio, es autoconservación.", author: "Desconocido", category: "crecimiento", tags: ["cortar lazos", "supervivencia", "toxicidad"] },
+            { text: "Acepta las disculpas que nunca recibiste para poder seguir adelante.", author: "Desconocido", category: "crecimiento", tags: ["disculpas", "avanzar", "paz interior"] },
+            { text: "La gente no está en contra tuya, simplemente están a favor de ellos.", author: "Desconocido", category: "crecimiento", tags: ["egoísmo", "perspectiva", "supervivencia"] },
+            { text: "Si sigues leyendo el mismo capítulo, nunca sabrás cómo termina el libro.", author: "Desconocido", category: "crecimiento", tags: ["estancamiento", "avanzar", "futuro"] },
+
+            // Categoría: Vida (Cruda, realidad del paso del tiempo, engaños de la sociedad)
+            { text: "El tiempo no cura nada, solo te enseña a vivir con el dolor.", author: "Desconocido", category: "vida", tags: ["tiempo", "duelo", "resiliencia"] },
+            { text: "Nadie vendrá a salvarte. Tienes que salvarte a ti mismo.", author: "Desconocido", category: "vida", tags: ["independencia", "fuerza", "realidad"] },
+            { text: "Hay despedidas que te salvan la vida.", author: "Desconocido", category: "vida", tags: ["despedida", "salvación", "realidad"] },
+            { text: "La vida es una constante despedida. Aprende a decir adiós con gracia.", author: "Desconocido", category: "vida", tags: ["adiós", "constante", "fluir"] },
+            { text: "No hay justicia divina inmediata, los buenos también sufren y los malos también triunfan.", author: "Desconocido", category: "vida", tags: ["justicia", "realidad", "caos"] },
+            { text: "Pasamos la mitad de la vida arruinando nuestra salud para ganar dinero, y la otra mitad gastando el dinero para recuperar la salud.", author: "Desconocido", category: "vida", tags: ["salud", "dinero", "ironía"] },
+            { text: "La vida no te debe nada. Si quieres algo, ve y consíguelo.", author: "Desconocido", category: "vida", tags: ["deuda", "esfuerzo", "crudo"] },
+            { text: "La tragedia más grande no es morir joven, es vivir hasta los 80 sin haber vivido nunca.", author: "Desconocido", category: "vida", tags: ["tragedia", "existir", "vivir"] },
+            { text: "Un día serás solo un recuerdo para algunas personas. Asegúrate de ser uno bueno.", author: "Desconocido", category: "vida", tags: ["recuerdo", "legado", "tiempo"] },
+            { text: "La nostalgia es una mentira seductora. El pasado no fue tan perfecto como lo recuerdas.", author: "Desconocido", category: "vida", tags: ["nostalgia", "engaño", "memoria"] },
+            { text: "La gente celebra tus cumpleaños, pero en realidad estás un año más cerca de la muerte.", author: "Desconocido", category: "vida", tags: ["cumpleaños", "muerte", "tiempo"] },
+
+            // Categoría: Éxito (Fracaso, sacrificio real, entorno laboral tóxico)
+            { text: "El fracaso no duele tanto como el arrepentimiento de no haberlo intentado.", author: "Desconocido", category: "exito", tags: ["arrepentimiento", "riesgo", "crudo"] },
+            { text: "Nadie aplaudirá tus madrugadas hasta que vean tus resultados.", author: "Desconocido", category: "exito", tags: ["esfuerzo", "soledad", "resultados"] },
+            { text: "No importa lo bueno que seas, siempre serás reemplazable en el trabajo equivocado.", author: "Desconocido", category: "exito", tags: ["trabajo", "valor", "crudo"] },
+            { text: "El talento sin disciplina es solo potencial desperdiciado.", author: "Desconocido", category: "exito", tags: ["talento", "disciplina", "desperdicio"] },
+            { text: "Tus compañeros de trabajo no son tus amigos. Al final del día, compiten por el mismo pan.", author: "Desconocido", category: "exito", tags: ["trabajo", "competencia", "amigos"] },
+            { text: "La motivación te hace empezar, pero el hábito y el sufrimiento te hacen continuar.", author: "Desconocido", category: "exito", tags: ["motivación", "hábito", "sufrimiento"] },
+            { text: "El éxito es solitario. En la cima no cabe mucha gente.", author: "Desconocido", category: "exito", tags: ["cima", "soledad", "éxito"] },
+            { text: "Para tener éxito, debes estar dispuesto a ser incomprendido durante mucho tiempo.", author: "Desconocido", category: "exito", tags: ["incomprensión", "tiempo", "resistencia"] },
+            { text: "A nadie le importa tu historia de lucha hasta que ganas.", author: "Desconocido", category: "exito", tags: ["lucha", "victoria", "sociedad"] },
+            { text: "El precio del éxito es pagar con tu tiempo libre, tus amigos falsos y tu zona de confort.", author: "Desconocido", category: "exito", tags: ["precio", "sacrificio", "pago"] },
+            { text: "Un título no te garantiza dinero, inteligencia ni educación emocional.", author: "Desconocido", category: "exito", tags: ["título", "inteligencia", "realidad"] },
+            { text: "Si esperas a estar listo, te pasarás la vida esperando.", author: "Desconocido", category: "exito", tags: ["espera", "acción", "tiempo"] }
         ];
 
         // ===== STATE MANAGEMENT =====
@@ -787,7 +860,8 @@
                 'ansiedad': 'bg-blue-50 text-blue-700 border-blue-200',
                 'exito': 'bg-amber-50 text-amber-700 border-amber-200',
                 'soledad': 'bg-purple-50 text-purple-700 border-purple-200',
-                'crecimiento': 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                'crecimiento': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                'realidad': 'bg-slate-100 text-slate-800 border-slate-300'
             };
             
             elements.categoryBadge.className = `px-4 py-1.5 text-xs font-bold rounded-full uppercase tracking-wider shadow-sm border transition-colors ${categoryColors[quote.category] || 'bg-gray-50 text-gray-700 border-gray-200'}`;
@@ -994,8 +1068,11 @@
             renderQuote();
             
             if ("Notification" in window && Notification.permission === "granted") {
-                document.getElementById('notification-btn').classList.add('text-yellow-500');
-                document.getElementById('notification-btn').classList.remove('text-gray-400');
+                const btn = document.getElementById('notification-btn');
+                if(btn) {
+                    btn.classList.add('text-yellow-500');
+                    btn.classList.remove('text-gray-400');
+                }
             }
         }
 
